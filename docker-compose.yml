@@ -1,0 +1,16 @@
+version: "3.8"
+services:
+  english-ai:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - DATABASE_URL=sqlite:///./english_ai.db
+      - LM_STUDIO_URL=http://localhost:1234/v1/chat/completions
+      - SECRET_KEY=changeme1234567890changeme1234567890
+      - ACCESS_TOKEN_EXPIRE_MINUTES=60
+      - REFRESH_TOKEN_EXPIRE_DAYS=7
+      - RATE_LIMIT_REQUESTS=30
+      - RATE_LIMIT_SECONDS=60
